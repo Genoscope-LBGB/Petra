@@ -11,6 +11,7 @@ default-resources:
   runtime: 7200
   qos: ngs
   slurm_partition: normal
+  slurm_account: joecns
   threads: 1
 
 set-threads:
