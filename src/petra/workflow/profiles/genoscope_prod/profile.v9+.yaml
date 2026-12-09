@@ -10,7 +10,7 @@ max-status-checks-per-second: 0.1
 default-resources:
   runtime: 7200
   qos: ngs
-  slurm_partition: normal
+  slurm_partition: prod
   slurm_account: joecns
   threads: 1
 
