@@ -108,6 +108,9 @@ class WorkflowDagTest(unittest.TestCase):
         self._assert_job_absent(whokaryote_only, "trnascan")
         self.assertIn("whokaryote.noneuk.txt", whokaryote_only)
 
+        for output in (protein_only, rrna, trna, rna_only, whokaryote_only):
+            self._assert_job_count(output, "software_versions", 1)
+
     def _dry_run(
         self,
         *,
