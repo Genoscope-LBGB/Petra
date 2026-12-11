@@ -110,3 +110,6 @@ set-resources:
   plot_summary_graph:
     runtime: 240
     mem_mb: 20000
+  software_versions:
+    runtime: 240
+    mem_mb: 1000

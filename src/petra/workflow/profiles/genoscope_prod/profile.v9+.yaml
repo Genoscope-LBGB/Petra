@@ -122,3 +122,7 @@ set-resources:
     runtime: 240
     mem_mb: 10000
     qos: quickngs
+  software_versions:
+    runtime: 240
+    mem_mb: 1000
+    qos: quickngs

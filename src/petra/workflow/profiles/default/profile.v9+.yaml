@@ -99,3 +99,6 @@ set-resources:
   filter_trna_predictions:
     runtime: 60
     mem_mb: 10000
+  software_versions:
+    runtime: 60
+    mem_mb: 1000
