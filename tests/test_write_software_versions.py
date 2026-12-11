@@ -45,25 +45,6 @@ class WriteSoftwareVersionsTest(unittest.TestCase):
         for name, body in _TOOLS.items():
             self._executable(self.bin / name, f"#!/bin/sh\n{body}\n")
 
-    def _install_whokaryote(self) -> None:
-        """Mimic the container: a shell wrapper execs the script of another env."""
-        environment = self.directory / "whokaryote-env"
-        environment.mkdir()
-        self._executable(
-            environment / "python",
-            "#!/bin/sh\n"
-            'case "$2" in *whokaryote*) echo 1.1.2 ;; *) exit 1 ;; esac\n',
-        )
-        self._executable(
-            environment / "whokaryote.py",
-            f"#!{environment / 'python'}\nprint('whokaryote')\n",
-        )
-        self._executable(
-            self.bin / "whokaryote.py",
-            f'#!/bin/sh\nPATH="{environment}:$PATH" '
-            f'exec {environment / "whokaryote.py"} "$@"\n',
-        )
-
     def _write(self) -> list[str]:
         with mock.patch.dict(os.environ, {"PATH": str(self.bin)}):
             write_software_versions(self.destination)
@@ -71,7 +52,6 @@ class WriteSoftwareVersionsTest(unittest.TestCase):
 
     def test_writes_one_tool_and_version_per_line_without_header(self) -> None:
         self._install_tools()
-        self._install_whokaryote()
 
         self.assertEqual(
             self._write(),
@@ -80,7 +60,6 @@ class WriteSoftwareVersionsTest(unittest.TestCase):
                 "infernal\t1.1.5",
                 "blast\t2.17.0",
                 "pyrodigal\t3.7.1",
-                "whokaryote\t1.1.2",
             ],
         )
 
@@ -91,7 +70,6 @@ class WriteSoftwareVersionsTest(unittest.TestCase):
         lines = self._write()
 
         self.assertIn("infernal\tnot found", lines)
-        self.assertIn("whokaryote\tnot found", lines)
         self.assertIn("diamond\t2.2.8", lines)
 
     def test_keeps_the_first_line_when_no_version_number_is_printed(self) -> None:

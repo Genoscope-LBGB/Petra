@@ -79,7 +79,7 @@ The thresholds are adjustable with `--min-aligned-unigenes`,
 | `predictions.organelles.tsv` | Contigs Tiara flags as mitochondrion or plastid |
 | `predictions.summary.png` | GC vs coverage plot, coloured by taxon |
 | `rna/` | rRNA and tRNA results, with `--rrna` / `--trna` |
-| `software.versions` | DIAMOND, Infernal, BLAST, pyrodigal and Whokaryote versions used by the run (`tool<TAB>version`) |
+| `software.versions` | DIAMOND, Infernal, BLAST and pyrodigal versions used by the run (`tool<TAB>version`) |
 
 Only contigs of at least 5 kb are considered for the FASTA and organelle outputs.
 
