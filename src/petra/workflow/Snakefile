@@ -10,9 +10,10 @@ include: "rules/trna.smk"
 include: "rules/whokaryote.smk"
 include: "rules/coverage.smk"
 include: "rules/qc.smk"
+include: "rules/versions.smk"
 
 
-_ALL_TARGETS = ["whokaryote.noneuk.txt"]
+_ALL_TARGETS = ["whokaryote.noneuk.txt", "software.versions"]
 if not config["skip_taxonomic_assignment"]:
     _ALL_TARGETS.extend(
         [
